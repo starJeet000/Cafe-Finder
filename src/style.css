@@ -1,0 +1,257 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  --bg-color: white;
+  --text-color: #333;
+  --header-bg: #2c3e50;
+  --sidebar-bg: #f8f9fa;
+  --card-bg: white;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --header-bg: #000;
+  --sidebar-bg: #121212;
+  --card-bg: #1e1e1e;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+header {
+  padding: 1rem;
+  background-color: var(--header-bg);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 20;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* --- Feature 3: Toggle Switch --- */
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: white;
+  font-size: 0.9em;
+  margin-right: 15px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #fca311;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* --- Layout --- */
+.main-container {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+#sidebar {
+  width: 350px;
+  background: var(--sidebar-bg);
+  overflow-y: auto;
+  border-right: 1px solid #444;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+#sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+/* --- Feature 2: Floating Button --- */
+.map-wrapper {
+  position: relative;
+  flex-grow: 1;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+#search-area-btn {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background-color: white;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#search-area-btn:hover {
+  background-color: #fca311;
+  color: white;
+}
+
+#search-area-btn.hidden {
+  opacity: 0;
+  visibility: hidden;
+  top: 0px; /* Slide up effect */
+}
+
+/* --- Cards --- */
+.cafe-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.cafe-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.cafe-info {
+  padding: 10px;
+}
+
+button {
+  padding: 0.6em 1.2em;
+  cursor: pointer;
+  background-color: #fca311;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+}
+
+/* --- Feature 4: Loading Overlay --- */
+#loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Semi-transparent dark */
+  backdrop-filter: blur(5px); /* Blur effect */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: white;
+  font-weight: bold;
+  transition: opacity 0.3s;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid #fca311; /* Orange accent */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Feature 5: Toast Notifications --- */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: #333;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  font-size: 0.9rem;
+  animation: slideUp 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 250px;
+}
+
+.toast.error { border-left: 5px solid #ff4444; }
+.toast.success { border-left: 5px solid #00C851; }
+.toast.info { border-left: 5px solid #fca311; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

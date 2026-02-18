@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Finder Pro ☕</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo-area">
+        <h1>☕ Cafe Finder</h1>
+      </div>
+      
+      <div class="controls">
+        <label class="toggle-switch">
+          <input type="checkbox" id="dark-mode-toggle">
+          <span class="slider round"></span>
+          <span class="label-text">🌙 Dark Mode</span>
+        </label>
+
+        <button id="toggle-sidebar-btn">Hide List</button>
+        
+        <select id="rating-filter">
+          <option value="0">All Ratings</option>
+          <option value="4.0">4.0+ Stars</option>
+          <option value="4.5">4.5+ Stars</option>
+        </select>
+        <button id="find-me-btn">Find Cafes</button>
+      </div>
+    </header>
+    
+    <div class="main-container">
+      <div id="sidebar">
+        <p class="placeholder-text">Click "Find Cafes" to see results here...</p>
+      </div>
+      
+      <div class="map-wrapper">
+        <button id="search-area-btn" class="hidden">🔄 Search this area</button>
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <div id="loading-overlay" class="hidden">
+      <div class="spinner"></div>
+      <p>Brewing results...</p>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
